@@ -1,10 +1,10 @@
 If you have created the app using Angular CLI, there is already some structure in place. Building on that structure, you will probably want to add some more directories to help you organize your code.
 
-# Keep the code organized by domain
+## Keep the code organized by domain
 
 As the project grows in size, it gets harder and harder to maintain a good file organization. For small projects, it might make sense to group all components in `src/app/components` and all models into `src/app/models`, etc. However, once the project gets large enough, this can get hard to navigate through and maintain. For this reason, we recommend grouping the files not by type, but by feature/domain. This means, for example, that you might have one directory that has a mix of services, models, and interfaces that are all connected to a common feature/domain.
 
-## Services and models
+### Services and models
 
 Services should be placed in `src/app/services`.
 
@@ -21,7 +21,7 @@ src/app/services/post/
 └── post.model.spec.ts
 ```
 
-## Pages and shared components
+### Pages and shared components
 
 Components that are loaded directly via routing (by either `loadComponent` or `loadChildren`) should be placed in the `src/app/pages` directory. If a component is used in multiple places, it should be extracted to the nearest common ancestor's components directory. If there are multiple levels of routing, the main `src/app` directory structure can be mirrored under some specific page directory. In other words, you can have components, services, pages, etc. directories inside some specific page directory. This helps separate the codebase on a feature/domain-basis.
 
@@ -82,7 +82,7 @@ pages/
 │       │       ├── edit-post.component.ts # renders some header/footer and post-form component
 ```
 
-## Standalone component routing
+### Standalone component routing
 Avoid using routing module pattern on v15 or higher and prefer separate route files when using `loadChildren`. This pattern reduces amount of files, code bloating and the required boilerplate.
 
 ```ts
@@ -116,15 +116,15 @@ const usersRoutes: Routes = [
 export default usersRoutes;
 ```
 
-## Animations
+### Animations
 
 Store all your animations in `src/app/animations/` and import them for use in component decorators. If you want to have some animation properties customizable, such as a duration configurable, you can export the "animation factory" function which returns the actual `AnimationTriggerMetadata`. Animations are usually quite generic and there is usually not that many of them so it's ok to keep them in the global `animations` directory.
 
-## Custom classes
+### Custom classes
 
 Classes that might be used throughout the application (e.g., generic `Dictionary` class) should be in `src/app/classes`. If a class is related to a particular domain entity, it can be placed alongside other files related to that same entity.
 
-## Custom typings
+### Custom typings
 
 If you are using some JS libs which do not have typings or you want to extend some native typings with some custom properties, add your own custom typings in `src/app/custom-types.d.ts`. Example `custom-types.d.ts` file:
 
@@ -138,7 +138,7 @@ declare module 'json-to-pretty-yaml' { // add typings for vanilla JS lib
 }
 ```
 
-## Enumerations
+### Enumerations
 
 Similar as with services and models, you can place enums alongside other files that are related to the same domain entity.
 
@@ -169,37 +169,37 @@ export const httpStatusCodeData: Record<HttpStatus, ITranslatableEnum> = {
 }
 ```
 
-## Guards
+### Guards
 
 Put all generic route guards in `src/app/guards`.
 
-## Helpers
+### Helpers
 
 If you need some generic helper functions (like a rounding function which actually rounds correctly *cough* Math.round *cough* floating point *cough*), put the helper in `src/app/helpers` in its own dir. Make sure to write tests for it and simply export it in `src/app/helpers/index.ts`.
 
 
-## Pipes
+### Pipes
 
 If you have some custom generic pipes for use in templates, create their own dirs in `src/app/pipes`.
 
 If a pipe is very specific and tied to a particular component, create it alongside that component instead of in the global pipes directory.
 
-## Shared modules
+### Shared modules
 
 If you have `NgModule`s which are not components (e.g., a module which imports all specific material modules that you need), put them in `src/app/shared-modules`. Keep in mind that having large shared modules is usually unwanted because it makes dependency management hard in the case where shared modules import many other modules, avoid it if possible.
 
 One of the remaining use cases for modules is when you have a group of components that are meant to be used together. In such cases, you can create a module to export them. This way, to use those components, you only need one import instead of multiple.
 
-## Custom types
+### Custom types
 
 Generic TypeScript `type` declarations should be placed in `src/app/types`. If the `type` is very specific and tied to a certain component/service/model, it is ok to place it alongside that component/service/model.
 
-## Assets, global styles, and partials
+### Assets, global styles, and partials
 
 As defined by the `angular-cli`, assets placed in `src/assets` will be served statically.
 
-Global styles should be placed in the `src/app/styles` dir. The styles dir has a very similar structure as that described in the [SASS Styleguide](https://infinum.com/handbook/books/frontend/sass-styleguide/file-organization), so please check it out.
+Global styles should be placed in the `src/app/styles` dir. The styles dir has a very similar structure as that described in the [SASS Styleguide](/frontend/sass-styleguide/file-organization), so please check it out.
 
-## NgxFormObject
+### NgxFormObject
 
 If you are using [ngx-form-object](https://infinum.github.io/ngx-form-object/), place `FormObject`s, `FromStore`s, and validators in `src/app/forms`. If you have form components that are reused throughout the app, put them in `src/app/components/forms`.

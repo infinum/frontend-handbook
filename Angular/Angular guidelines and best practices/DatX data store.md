@@ -173,7 +173,7 @@ export class EntityListComponent {
 
 When testing these abstractions, it advisable to create test doubles that replace any methods that would make API calls with an implementation which works with in memory collection. For this use-case the library exposes `CollectionTestingService`
 
-Where `ExtractPublic` is covered in [Testing chapter](/books/frontend/angular/angular-guidelines-and-best-practices/testing#typing-test-doubles). The `asyncData` and `asyncError` helpers make sure, that values provided are observed on next macrotask at soonest. This makes methods that would normally perform an HTTP call more alike their non-double counterparts.
+Where `ExtractPublic` is covered in [Testing chapter](/frontend/angular/angular-guidelines-and-best-practices/testing#typing-test-doubles). The `asyncData` and `asyncError` helpers make sure, that values provided are observed on next macrotask at soonest. This makes methods that would normally perform an HTTP call more alike their non-double counterparts.
 
 ```ts
 // helpers.ts

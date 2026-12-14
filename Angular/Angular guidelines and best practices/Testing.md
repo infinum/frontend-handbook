@@ -158,7 +158,7 @@ We recommend one of these two options when typing your test doubles:
 
 When writing unit tests, you will also have to create test doubles for your own code. This is where the testing module pattern comes in handy.
 
-Angular code is organized into modules. As mentioned in [an earlier chapter](/books/frontend/angular/angular-guidelines-and-best-practices/core-libraries-configuration-and-tools#creating-new-components), we recommend that each component has its own module as it makes dependency management much easier.
+Angular code is organized into modules. As mentioned in [an earlier chapter](/frontend/angular/angular-guidelines-and-best-practices/core-libraries-configuration-and-tools#creating-new-components), we recommend that each component has its own module as it makes dependency management much easier.
 
 If you wrote some unit tests for a service that uses `HttpClient`, you had to provide a testing double for `HttpClient`. This could be done by manually providing a test double by utilizing the `TestBed`. Luckily, Angular already includes a test double for the whole `HttpClientModule` module, so we do not need to write one ourselves. In this case, you would simply import `HttpClientTestingModule` in your test and you get the whole `HttpClient` mocking backend. This is an example of testing module pattern usage that you might already be familiar with without even knowing the name for the pattern.
 

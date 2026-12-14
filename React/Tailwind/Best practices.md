@@ -1,5 +1,3 @@
-# Tailwind CSS - Best Practices, FAQ, and Recipes
-
 This chapter gathers the tips, conventions, and tooling setup that keep our Tailwind codebase predictable and approachable for everyone from interns to principal engineers.
 
 ## FAQ

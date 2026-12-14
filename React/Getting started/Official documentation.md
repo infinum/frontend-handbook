@@ -15,4 +15,4 @@ And for those who prefer learning by typing their own code, visit [Tutorial: Tic
 * [Completing the game](https://react.dev/learn/tutorial-tic-tac-toe#completing-the-game)
 * [Adding time travel](https://react.dev/learn/tutorial-tic-tac-toe#adding-time-travel)
 
-And for best learning experience, feel free to combine the two approaches and have some fun as well. Don't forget to check out [other useful resources](/books/frontend/react/other-useful-resources) to expand your knowledge even further.
+And for best learning experience, feel free to combine the two approaches and have some fun as well. Don't forget to check out [other useful resources](/frontend/react/getting-started/other-useful-resources) to expand your knowledge even further.

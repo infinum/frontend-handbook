@@ -2,17 +2,17 @@ This chapter covers various best practices when writing templates, business logi
 
 ## A quick note on formatting
 
-A lot of bike-shedding can be avoided by using a tool that enforces the formatting rules. Luckily, such a tool exists and it is called `prettier`. We have detailed how to use `prettier` alongside some other tools as well—you can check it out [here](/books/frontend/javascript/code-quality)!
+A lot of bike-shedding can be avoided by using a tool that enforces the formatting rules. Luckily, such a tool exists and it is called `prettier`. We have detailed how to use `prettier` alongside some other tools as well—you can check it out [here](/frontend/code-quality/tools)!
 
 Even when using `prettier`, there can still be some cases in which `prettier` is unopinionated and it is up to us to decide what is the best way to name and format things. Some such cases are covered by this chapter.
 
-# Best practices
+## Best practices
 
-## Use a meaningful component prefix
+### Use a meaningful component prefix
 
 The following examples in this chapter are using `my-app` component selector prefix. For the purposes of future-proofing and avoiding conflicts with other libs, prefix all component selectors with something unique/app-specific. Specify the prefix in `angular.json`.
 
-## If you are passing data to a component, use property binding only if necessary
+### If you are passing data to a component, use property binding only if necessary
 
 In the following example, property binding is unnecessary because we are assigning a string value.
 
@@ -24,7 +24,7 @@ In the following example, property binding is unnecessary because we are assigni
 <my-app-component name="Steve" />
 ```
 
-## Prefix output handlers with `on`
+### Prefix output handlers with `on`
 
 ```html
 <!-- bad -->
@@ -40,7 +40,7 @@ In the following example, property binding is unnecessary because we are assigni
 <my-app-component (somethingHappened)="onSomethingHappened($event)" />
 ```
 
-## Name click handlers in a short and descriptive manner
+### Name click handlers in a short and descriptive manner
 
 ```html
 <!-- bad -->
@@ -56,7 +56,7 @@ In the following example, property binding is unnecessary because we are assigni
 <button (click)="onLogInClick()">Log in</button>
 ```
 
-## Use the optional chaining operator
+### Use the optional chaining operator
 
 ```html
 <!-- bad -->
@@ -70,7 +70,7 @@ In the following example, property binding is unnecessary because we are assigni
   }
 ```
 
-## Use `ng-container` when possible to reduce the amount of unnecessary DOM elements
+### Use `ng-container` when possible to reduce the amount of unnecessary DOM elements
 
 ```html
 <!-- bad - span is unnecessary -->
@@ -89,7 +89,7 @@ In the following example, property binding is unnecessary because we are assigni
   }
 ```
 
-## Use `@if; @else`
+### Use `@if; @else`
 
 ```html
 <!-- bad - we have to type the same condition twice and check it twice -->
@@ -109,7 +109,7 @@ In the following example, property binding is unnecessary because we are assigni
 }
 ```
 
-## Built-in control flow
+### Built-in control flow
 Prefer to use the new template built-in [control flow](https://angular.dev/guide/templates/control-flow) instead of structural directives on Angular v17 or higher. While the `*ngIf` and other directives are not deprecated and will remain as one of the core features even in the future, the new template syntax brings some developer experience improvements.
 
 - `*ngIf` is a part of the `CommonModule` which we almost always imported in our components. With the new syntax, this is no longer necessary. Components generated using the Angular CLI will no longer import this module by default.
@@ -134,7 +134,7 @@ Prefer to use the new template built-in [control flow](https://angular.dev/guide
 }
 ```
 
-## Deferrable views
+### Deferrable views
 [Deferrable views](https://angular.dev/guide/defer) were added in the Angular v17 along with the new built-in control flow syntax. They consist of different blocks and triggers, please refer to the official documentation for the whole list. Arguably the most important block is the `@defer` which allows us to defer loading of the component until conditions are met. With deferrable views we increase performance by reducing the initial bundle size and defer components which may never be loaded. Since the syntax is quite new, the use cases and different powerful block/trigger combinations are yet to be discovered and put to a good use, but some of the obvious usages would be:
 
 - Component which are not visible by default, for example, behind `@if`. Often there are cases where a bigger page is split into sections which are expanded on user's action. If the page has many of those, `@defer` block will yield faster load times.
@@ -142,7 +142,7 @@ Prefer to use the new template built-in [control flow](https://angular.dev/guide
 
 While you might be tempted to wrap everything into deferrable blocks, there is absolutely no need for such actions, use it where it makes sense. Analyze your code, check for potential bottlenecks and then defer loading of the component where necessary.
 
-## Prefer self-closing syntax
+### Prefer self-closing syntax
 Self-closing syntax was introduced in the Angular v15.1 and is basically just a syntactic sugar, but it often does reduce template code and increases readability. While there is nothing we wrong with regular syntax, prefer to use self-closing one whenever possible. Note that this will work with all Angular components, not just your own, Angular Material components are often overlooked. It can also be beneficial to add linter rule to help enforce the syntax.
 
 
@@ -156,7 +156,7 @@ Self-closing syntax was introduced in the Angular v15.1 and is basically just a 
 <my-other-component />
 ```
 
-## Use attributes for transclusion selectors
+### Use attributes for transclusion selectors
 
 When implementing transclusion with manual content selection via the `select` attribute of the `ng-content` element, we recommend using attribute selectors.
 
@@ -177,7 +177,7 @@ Some other component's template:
 </my-app-wrapper>
 ```
 
-## Order/group attributes and bindings
+### Order/group attributes and bindings
 
 1. Structural directives (`*ngTemplateOutlet`, etc.)
 2. Animation triggers (`@fade`, `[@fade]`)
@@ -216,7 +216,7 @@ Some other component's template:
 />
 ```
 
-## `[class]` vs `[ngClass]` syntax
+### `[class]` vs `[ngClass]` syntax
 
 If you have to set just one class depending on some condition, `[class.class-name]="condition"` is the way to go. Example:
 
@@ -230,7 +230,7 @@ If you need to set many classes, `[ngClass]="{ ... }"` is the way to go. Example
 <div [ngClass]="{ 'active': isActive, 'main-item': isMainItem, 'accent': isAccent }"></div>
 ```
 
-## Prefix interfaces
+### Prefix interfaces
 
 Interfaces should be prefixed with `I`. This might be a polarizing decision, but you should do it because you might have cases where some class implements an interface, and you also have a stub class that implements the same interface.
 
@@ -246,7 +246,7 @@ class UserService implements IUserService { }
 class UserServiceStub implements IUserService { }
 ```
 
-## Prefer interface over type
+### Prefer interface over type
 
 When defining data structures, prefer using types over interfaces. Use interfaces only for things you want to extend or implement, particularly when working with classes.
 
@@ -283,7 +283,7 @@ When defining data structures, prefer using types over interfaces. Use interface
   }
 ```
 
-## Ordering the class members (including getters and lifecycle hooks)
+### Ordering the class members (including getters and lifecycle hooks)
 
 Follow this guideline when ordering class members:
 
@@ -322,7 +322,7 @@ class MyComponent implements OnInit, OnChanges {
 }
 ```
 
-## Always safe-guard `ngOnChanges`
+### Always safe-guard `ngOnChanges`
 
 ```typescript
 // bad
@@ -356,7 +356,7 @@ class MyComponent {
 }
 ```
 
-## Extract ngOnChanges logic into methods
+### Extract ngOnChanges logic into methods
 
 If `ngOnChanges` contains some logic, it is often a good idea to separate that logic into private methods to increase readability of `ngOnChanges` method.
 
@@ -433,7 +433,7 @@ class MyComponent {
 }
 ```
 
-## Prefer using `ngOnChanges` over `ngOnInit`
+### Prefer using `ngOnChanges` over `ngOnInit`
 
 In this example we want to react on input changes and call some action.
 
@@ -477,7 +477,7 @@ class MyComponent {
 
 Look at your use cases and check if you can remove `ngOnInit`. You almost never need `ngOnInit` (more on this in the following sub-chapter). If there are some default input values which should be set, you can do it alongside input declaration (`@Input() label: string = 'default label'`). Any other reactions to input changes should be done in `ngOnChanges`.
 
-## Consider different initial assignment options
+### Consider different initial assignment options
 
 There is often a need to assign some properties during component initialization. This can be done in multiple ways:
 
@@ -605,7 +605,7 @@ But be careful when using getters for values which are used in templates because
 
 To sump up, we recommend using ngOnChanges for computing values based on input changes. You can also use getters if they return primitive values and if the computation is quick and simple.
 
-## Postfix observables with `$`
+### Postfix observables with `$`
 
 When you want to observe a value, use some of the classes derived from `Observable`. Most use cases are covered with one of these:
 
@@ -644,7 +644,7 @@ class ExampleComponent {
 
 The potential downside of this convention/pattern is the name separation, in case of a naming conflict, the private member name should be prefixed with the `_`.
 
-## Get to know the RxJS operators
+### Get to know the RxJS operators
 
 To make good use of RxJS and develop the application in a reactive way, it is important to utilize the operators. RxJS operators allow you to modify the stream of data in multiple ways. Some common operators are:
 
@@ -659,9 +659,9 @@ To make good use of RxJS and develop the application in a reactive way, it is im
 
 You can also write your own operators. If you do so, it is strongly recommended to write them as [pure pipeable operator functions](https://github.com/ReactiveX/rxjs/blob/master/doc/operator-creation.md#operator-as-a-pure-function).
 
-Covering all the various operators is out of the scope of this handbook. Please refer to some of the learning resources mentioned earlier [[1](/books/frontend/angular/getting-started-with-angular/get-to-know-rxjs)] [[2](/books/frontend/angular/angular-guidelines-and-best-practices/core-libraries-configuration-and-tools#a-hrefhttpsgithubcomreactivexrxjs-target_blankrxjsa)].
+Covering all the various operators is out of the scope of this handbook. Please refer to some of the learning resources mentioned earlier [[1](/frontend/angular/getting-started-with-angular/get-to-know-rxjs)] [[2](/frontend/angular/angular-guidelines-and-best-practices/core-libraries-configuration-and-tools#a-hrefhttpsgithubcomreactivexrxjs-target_blankrxjsa)].
 
-## tap() vs subscribe()
+### tap() vs subscribe()
 When to use the `tap` operator in Rx flow? As per the [official documentation for the `tap` operator](https://rxjs.dev/api/operators/tap), it should be used when performing "side-effects". This means that the operator should be used when the user wants to "affect outside state with a notification without altering the notification". Although side-effects can be performed inside of the map operator, we should strive to write pure functions wherever possible and have a clear separation of responsibilities. This is one of the cases where the `tap` operator comes in handy.
 Since the `tap` operator's callback is the same as the subscriber's `next` callback, nothing stops us from writing the same logic in either of those places. Well, nothing besides semantics. When writing Rx flows, we should convey as much information as we can just through our code, which means - use `tap` for performing side-effects and debugging/logging mostly, whereas subscribe represents the end of the flow which means that we have probably received some data which can then be used in application. This makes subscribe callback the correct place to do something with the data you've received through piped operators. This is also why an empty subscribe call is basically a code smell. Of course, there are exceptions when you cannot avoid using an empty subscribe(), but you should be mindful of it.
 
@@ -683,7 +683,7 @@ source$.subscribe(() => {
 ```
 The example above is more correct. Navigation and other, similar actions should be executed at the end of the Rx flow, which is in the subscribe's `next` callback.
 
-## Observables and async/await
+### Observables and async/await
 
 You can use async/await to await for the completion of observables. Keep in mind that this probably does not make too much sense for observables that emit more than one value, but it might be OK for things like HTTP requests.
 
@@ -704,7 +704,7 @@ const result = await sourcePromise;
 
 Spoiler alert! The result will be `bar`, and if we do not complete the source observable, awaiting will hang indefinitely.
 
-## Avoid manual subscriptions and asynchronous property assignment
+### Avoid manual subscriptions and asynchronous property assignment
 
 We recommend avoiding making manual subscription calls and asynchronous property assignment. The code example below has some comments indicating what is meant by "manual subscription" and "asynchronous property assignment".
 
@@ -759,7 +759,7 @@ Template:
 
 However if you really need to subscribe manually, be sure to unsubscribe using some of the available approaches:
 
-# unsubscribe method
+## unsubscribe method
 Create `subscriptions` variable in your component and store all of your manual subscriptions. Then, call `unsubscribe` on it in the `ngOnDestroy`.
 
 ```ts
@@ -776,7 +776,7 @@ public ngOnDestroy() {
 }
 
 ```
-# takeUntil
+## takeUntil
 [takeUntil](https://rxjs.dev/api/operators/takeUntil) operator is another way of unsubscribing. It accepts another observable and will unsubscribe as soon as the passed observable emits. In most cases it will be used in a `subject`/`ngOnDestroy` combination. If using this approach don't forget to complete the `subject` as well, as the `takeUntil` creates a subscription which you need to handle too.
 
 ```ts
@@ -792,7 +792,7 @@ public ngOnDestroy() {
 }
 ```
 
-## Avoid concatenation of translation keys
+### Avoid concatenation of translation keys
 
 A common requirement for applications is that the application must be localized. Regardless of the library which is used for fetching the translations,,
 we should avoid concatenation of translation keys. Concatenating translation keys makes managing of translation keys harder. It could prove very tiresome to keep the translations file in sync with translations that are used throughout the application, if you have to search for partial strings instead of searching for the whole string. One of the most tempting cases for using concatenation is when you iterate over some enum and match those values with the ones received from the backend service.
@@ -860,7 +860,7 @@ class DemoComponent{
 By using this approach, your translation keys are all in one place, easing refactoring and keeping the translation file clean and up to date. You will also get compilation errors if a new enum is added without adding a corresponding entry with the translation key in the record.
 You can further expand on this pattern by adding additional "metadata" about the enum to the record. For example, a `sortingIndex` property that is taken into account when the enum values are rendered as dropdown options.
 
-## Avoid unnecessary creation of multiple observables and avoid subscriptions
+### Avoid unnecessary creation of multiple observables and avoid subscriptions
 
 Taking the learnings from all the previous examples and the fact that we can use services during initial assignment, we can greatly simplify initialization of observables and their usage in templates.
 
@@ -971,7 +971,7 @@ class MyComponent {
 }
 ```
 
-## Subscribe as late as possible and use the operators
+### Subscribe as late as possible and use the operators
 
 If you are new to RxJS, you will probably be overwhelmed by the amount of operators and the "Rx-way" of doing things. To do things in the "Rx-way", you will have to embrace the usage of operators and think carefully when and how you subscribe.
 
@@ -1023,7 +1023,7 @@ It is, of course, possible that the subscribers want different things, and for t
 
 The point here is that, as soon as you notice that you are repeating yourself in subscription callbacks, you should move that repeated logic into some operator that is piped to the source observable.
 
-## Do not use observables if unnecessary
+### Do not use observables if unnecessary
 
 We recommend using `OnPush` change detection strategy. This means that some things that work with `Default` CD will no longer work when you start using `OnPush` CD. The best way to make things work again is to take a reactive approach when designing the component and utilize the Observables, operators and `async` pipe.
 
@@ -1075,7 +1075,7 @@ This can be a result of confusion about how `OnPush` CD works. If `factorialOfTh
 
 Remember, any property assignments that are done synchronously in `ngOnChanges` will get rendered correctly. This is because CD is run synchronously after all the code in `ngOnChanges` is executed. This is true for both `OnPush` and `Default` CD.
 
-## Consider not using ngOnChanges and use pure pipes
+### Consider not using ngOnChanges and use pure pipes
 
 Building on the previous example with unnecessary Observables, we will go one step further and try to eliminate the `ngOnChanges` lifecycle hook altogether.
 
@@ -1136,7 +1136,7 @@ Some notes:
 <p>The count is {{count}}</p>
 ```
 
-## Input transforms
+### Input transforms
 
 Often, you find yourself in a position to manipulate the value you pass to a component using inputs. You would often achieve this by either manipulating the data at the source, writing a custom pipe and send manipulated data to a child component or more rarely, use getters and setters in a child component to achieve desired result. You can avoid this code bloating by using [input transformation function](https://angular.dev/guide/components/inputs#input-transforms). You can basically do whatever you like, but some of the use cases include boolean transformations, string manipulations, working with dates etc.
 
@@ -1147,7 +1147,7 @@ export class ExampleComponent {
 }
 ```
 
-## Consider binding route params to component inputs
+### Consider binding route params to component inputs
 
 For a long time the go-to way for accessing route params was to inject the `activatedRoute` into our component and subscribe to the `paramMap` observable. Angular v16 introduced a way to bind the route parameters directly to the components inputs which then allows us to react to the changes same as with all other inputs. In order to to enable this feature we must pass and call [withComponentInputBinding](https://angular.dev/guide/routing/common-router-tasks#add-withcomponentinputbinding) function into the `provideRouter`. This can be useful as it removes some boilerplate from the components and we avoid having separate observable for handling param changes.
 
@@ -1190,7 +1190,7 @@ export class MyComponent implements OnChanges {
 ```
 
 
-## Auto unwrap default exports when lazy loading
+### Auto unwrap default exports when lazy loading
 
 With Angular v15 it is possible to leverage default exports to shorten the syntax when lazy loading a module or a standalone component. Note that the CLI still generates modules and components without the default export so you will need to add that by yourself.
 
@@ -1213,7 +1213,7 @@ export default class ExampleComponent { ... }
 }
 ```
 
-## Prefer functional over class guards and interceptors
+### Prefer functional over class guards and interceptors
 
 Since Angular v15, class based guards and interceptors are deprecated and you should prefer functional ones if you are using v15 or higher. If you are generating a guard using CLI on those versions, functional versions will be generated. The class based versions still work, however they will probably be removed at some point so if you have some in your project, it might be wise to refactor as it requires minimal amount of work in most cases.
 
@@ -1250,11 +1250,11 @@ const ROUTES: Routes = [
 ];
 ```
 
-## Favouring canMatch guard
+### Favouring canMatch guard
 
 The [canMatch](https://angular.dev/api/router/CanMatchFn) is the new type of guard introduced in Angular `v14.1`. It should be the preferred guard to use over `canActivate` or `canLoad`  which is deprecated in `v15`. `canMatch` has benefits of both worlds, it controls when the route can be used and as a side effect, whether we can download the code. In reality, this means that the chunk won't be loaded if the guard returns `false` but it will also be invoked/triggered every time the user tries to navigate. This is different from `canLoad`, which won't load the chunk, but once the guard returns `true`, it won't be called again which can cause some undesirable consequences, and `canActivate` which will be called every time, but that also means that chunk will be loaded in all cases. You can read more in the following [blog post](https://netbasal.com/introducing-the-canmatch-router-guard-in-angular-84e398046c9a) or in the [Angular team's PR description](https://github.com/angular/angular/pull/48180).
 
-## No subscriptions in guards
+### No subscriptions in guards
 
 Asynchronous guards are common, but they should not subscribe to anything; they should return an observable.
 
@@ -1298,7 +1298,7 @@ export const userAuthorizedGuard: CanActivateFn = (): Observable<boolean> => {
 
 ```
 
-## Be mindful of how and when the data is fetched
+### Be mindful of how and when the data is fetched
 
 There are two basic approaches to data loading:
 
@@ -1327,7 +1327,7 @@ Bottom line:
 - Use resolve guards if route data can be loaded in one big chunk and is also shown all-at-once.
 - Use container components if data is loaded in chunks and results should be shown as they come in.
 
-## The single observable pattern
+### The single observable pattern
 
 Did you ever find yourself in the `ng-container` nesting hell? It might have looked something like this:
 
@@ -1382,7 +1382,7 @@ We will not go into the details of this pattern in this handbook. To learn more 
 - [Reactive Angular - The Single Data Observable Pattern](https://angular-university.io/lesson/reactive-angular-the-single-data-observable-pattern)
 - [Single Data Observable Pattern - Default Data Values](https://angular-university.io/lesson/reactive-single-data-observable-pattern-default-data-values)
 
-## Avoid creating black-box components
+### Avoid creating black-box components
 
 The component's `Inputs` and `Outputs` are what we call the component's public API. There are many ways in which a component can be built and the definition of this public API for each specific component is completely up to the developer.
 

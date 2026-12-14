@@ -365,4 +365,4 @@ For a reference of SASS functionality, refer to this page: [SASS reference](http
 
 *This should cover almost all cases of writing Sass, including file structures, imports, code organization, and logic.*
 
-We use scss-lint and csscomb as our linter and code style checker. Dotfiles for these can be found in the [Useful links guide](/books/frontend/Useful-links)
+We use scss-lint and csscomb as our linter and code style checker. Dotfiles for these can be found in the [Useful links guide](/frontend/useful-links)

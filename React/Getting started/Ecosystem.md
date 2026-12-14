@@ -7,7 +7,7 @@ In the next sections we will cover some topics related to React ecosystem used i
 - [Official documentation](https://nextjs.org/docs/getting-started)
 - [Learn next](https://nextjs.org/learn/basics/create-nextjs-app)
 - [Examples](https://github.com/vercel/next.js/tree/canary/examples)
-- [Handbook Introduction](/books/frontend/react/getting-started/nextjs)
+- [Handbook Introduction](/frontend/react/getting-started/nextjs)
 
 ### Typescript
 
@@ -65,10 +65,10 @@ We use [Eslint](https://eslint.org/) to find and fix problems in our JavaScript 
 
 ### Testing
 
-Automated testing is very important in software development. It gives us the assurance that code won't break when we add new features or change some existing implementation. You can read more about how to test in a [separate testing chapter](https://infinum.com/handbook/books/frontend/react/testing-best-practices).
+Automated testing is very important in software development. It gives us the assurance that code won't break when we add new features or change some existing implementation. You can read more about how to test in a [separate testing chapter](/frontend/react/testing/best-practices).
 
 ### Internationalization
 
 We use [polyglot-cli](https://www.npmjs.com/package/polyglot-cli) for managing translations and [react-i18next](https://react.i18next.com/) with [next-i18next](https://www.npmjs.com/package/next-i18next) for implementing internationalization in React applications.
 
-Now that you have everything set and ready, you can start with the tutorials and official documentation explained in the [next chapter](/books/frontend/react/official-documentation).
+Now that you have everything set and ready, you can start with the tutorials and official documentation explained in the [next chapter](/frontend/react/getting-started/official-documentation).

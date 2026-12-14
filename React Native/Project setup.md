@@ -31,7 +31,7 @@ Don't forget to add `README.md` which should consist of:
 
 ### Project structure
 
-To get started with project structure please check our official [React handbook](https://infinum.com/handbook/books/frontend/javascript/react).
+To get started with project structure please check our official [React handbook](/frontend/react/intro).
 Since there are some semantic differences and domain specifics between React and React Native application some of the naming is different.
 For example, in RN we don't have concept of pages. RN uses screens as it's top level views (building elements), therefore we will have `screens` directory instead of `pages`.
 Also, navigation in RN represents more than a mere routing system. It makes the applications base and holds informations on the structure and it's configuration. Therefore, we use define `navigation` directory inside project root. Check [navigation chapter](./navigation) for detailed informations on this.
@@ -45,11 +45,11 @@ Since RN uses the React ecosystem, we can reuse most of it's development depende
 ### Android
 
 Android uses Gradle as a build and dependency management system. For that reason all android specifics configurations, like application version, minimal supported SDK, flavors etc. are configured inside application gradle file.
-To get familiar with android (gradle) configuration please check our official [android handbook chapter](https://infinum.com/handbook/books/android/project-structure/gradle-build-system).
+To get familiar with android (gradle) configuration please check our official [android handbook chapter](/android/project-structure/gradle-build-system).
 
 ### iOS
 
-More on iOS specifics and multiple environment setup can be found inside [iOS handbook chapter](https://infinum.com/handbook/books/ios/project-flow/custom-xcconfigs).
+More on iOS specifics and multiple environment setup can be found inside [iOS handbook chapter](/ios/project-flow/custom-xcconfigs).
 
 ## Multiple environments setup
 
