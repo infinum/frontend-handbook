@@ -691,7 +691,7 @@ When organizing test files, here are couple of quick rules:
 * When testing pages, create the `__tests__/pages` folder because of how Next.js treats pages folder.
 * All mocks should be placed in `__mocks__` folder
 
-For other in depth guides for testing take a look at the [testing guide](https://infinum.com/handbook/frontend/react/testing-best-practices).
+For other in depth guides for testing take a look at the [testing guide](/frontend/react/testing/best-practices).
 
 Folder structure would look something like this:
 

@@ -1,7 +1,7 @@
 There are two methods on how we use and implement icons. The first one is by adding 
 custom svg icon files to the project, and the second one by using the library `react-native-vector-icons`.
 
-The first approach with custom svg icon files is recommended when the icons are not part of an icon set (same as icon font on web). This icons end up being custom made for a specific project. To use this method refer to the [Assets](https://infinum.com/handbook/books/frontend/assets) section in this handbook.
+The first approach with custom svg icon files is recommended when the icons are not part of an icon set (same as icon font on web). This icons end up being custom made for a specific project. To use this method refer to the [Assets](/frontend/assets) section in this handbook.
 
 ## react-native-vector-icons
 

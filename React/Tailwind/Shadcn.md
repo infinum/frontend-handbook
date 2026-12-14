@@ -1,5 +1,3 @@
-# ShadCN UI
-
 ShadCN UI (often written simply as **shadcn/ui**) is a set of open-source React component templates that sit on top of [**Radix UI** primitives](https://www.radix-ui.com/primitives) and **Tailwind CSS** utilities. It is not a full-blown design system like Material UI or an abstract component library like Chakra. Instead it gives you copy-and-paste blueprints for accessible UI parts that remain **100 percent yours** after generation. Think of it as a scaffold: it bootstraps predictable, well-tested markup and behaviour, then gets out of your way so you can style or refactor without fighting an API surface.
 
 ## What Is ShadCN UI?

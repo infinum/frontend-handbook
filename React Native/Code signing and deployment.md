@@ -86,7 +86,7 @@ If your project for some reason requires uploading the APK file to Google Play, 
 
 ### Releasing
 
-You can follow the steps for releasing the app [here](https://infinum.com/handbook/books/android/deployment/release-practices).  
+You can follow the steps for releasing the app [here](/android/deployment/release-practices).  
   
   
 
@@ -94,7 +94,7 @@ You can follow the steps for releasing the app [here](https://infinum.com/handbo
 
 ### Signing
 To distribute your app on the App Store, a few steps are required. You will need Xcode and an Apple developer account.  
-Before you start, make sure to read [this chapter](https://infinum.com/handbook/books/ios/project-flow/certificates-provisioning-profiles-and-apns) about certificates and provisioning profiles.  
+Before you start, make sure to read [this chapter](/ios/project-flow/certificates-provisioning-profiles-and-apns) about certificates and provisioning profiles.  
 After you get your certificate and profile, you're set. App signing is done automatically.  
 
 ### Building

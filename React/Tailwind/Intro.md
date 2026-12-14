@@ -1,5 +1,3 @@
-# Introduction to Tailwind CSS
-
 Tailwind CSS is a **utility-first styling framework**. Instead of shipping pre-styled components or encouraging semantic class names, Tailwind exposes thousands of small, composable classes, each mapping one-to-one with a single CSS declaration:
 
 - `pt-4` → `padding-top: 1rem`
